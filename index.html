@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mangla Industries staff app – design preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9eef6;font-family:Poppins,sans-serif;color:#13244a}
+.top{max-width:900px;margin:0 auto;padding:18px 16px 6px;text-align:center}
+.top h1{margin:0;font-size:20px}.top p{margin:4px 0 10px;font-size:14px;color:#4a5673}
+.jump{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.jump button{border:1.5px solid #13244a;background:#fff;color:#13244a;border-radius:16px;padding:6px 12px;font:600 13px Poppins;cursor:pointer}
+.jump button.on{background:#13244a;color:#fff}
+.phone{width:390px;height:844px;margin:14px auto 30px;border-radius:44px;border:10px solid #13244a;overflow:hidden;background:#f3f6fb;position:relative;box-shadow:0 20px 50px rgba(19,36,74,.25)}
+.scr{height:100%;display:flex;flex-direction:column}
+@media(max-width:480px){.top{padding:12px 10px 4px}.phone{width:100%;height:auto;min-height:100svh;border:0;border-radius:0;margin:8px 0 0;box-shadow:none}}
+a,button{font-family:Poppins,sans-serif;cursor:pointer}
+.bar{background:#13244a;color:#fff;padding:40px 16px 14px;display:flex;align-items:center;gap:8px}
+.bar h2{margin:0;font-size:24px;line-height:1.2;flex:1}.bar small{display:block;font-size:13px;color:#c9d6ee;font-weight:400}
+.back{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center}
+.body{padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card{background:#fff;border:1px solid #e1e7f2;border-radius:16px;padding:14px 16px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;display:flex;flex-direction:column}
+.t{font-size:17px;font-weight:600;line-height:1.25}.sub{font-size:14px;color:#4a5673}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.big{height:60px;border-radius:16px;border:0;background:#13244a;color:#fff;font-size:19px;font-weight:600;width:100%}
+.sky{background:#27a3dc}
+.seg{display:flex;gap:8px}.seg button{flex:1;height:50px;border-radius:14px;border:2px solid #13244a;background:#fff;color:#13244a;font-size:16px;font-weight:600}
+.seg button.on{background:#13244a;color:#fff}
+label{font-size:16px;font-weight:600}
+input{height:56px;border:2px solid #c9d1e2;border-radius:14px;padding:0 16px;font:500 18px Poppins;color:#13244a;width:100%}
+.kv{display:flex;justify-content:space-between;font-size:15px}.kv span:first-child{color:#4a5673}.kv b{font-weight:600}
+.tile{border-radius:22px;padding:22px;display:flex;gap:18px;align-items:center;border:0;text-align:left;color:#fff;width:100%}
+.tile b{font-size:24px;display:block}.tile span{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{height:36px;padding:0 12px;border-radius:18px;border:2px solid #13244a;background:#fff;color:#13244a;font-size:14px;font-weight:600}
+.chips button.on{background:#13244a;color:#fff}
+.note{font-size:13px;color:#6b7590;text-align:center;margin:0;padding:10px 16px 16px}
+.map{position:relative;height:290px;background:#e7eef7;overflow:hidden}
+.pin{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(19,36,74,.35)}
+.paper{background:#fff;border-radius:6px;padding:14px;box-shadow:0 4px 16px rgba(19,36,74,.18);font-size:10px;line-height:1.35;display:flex;flex-direction:column;gap:8px}
+.g5{display:grid;grid-template-columns:3fr 1fr 1fr 1.2fr 1.6fr;gap:4px;padding:0 6px}.g5 span:last-child{text-align:right}
+</style></head><body>
+<div class="top"><h1>Mangla Industries – staff app</h1><p>Design preview · tap through the screens · all data is sample</p><div class="jump" id="jump"></div></div>
+<div class="phone"><div class="scr" id="app"></div></div>
+<script>
+{
+const S={scr:'login',tab:'raw',mode:'in',saved:false,pick:0,duty:true,done:[1,1,1,0,0],type:0,party:0,sent:false};
+const G='#22a55b',Y='#FFC20E',R='#ff5a4f';
+const names={login:'Login',home:'Home',stock:'Stock',item:'Stock item',sales:'Sales map',tasks:'My visits',bill:'New bill',pdf:'Bill PDF'};
+const LOGO='logo.png';
+const back=to=>`<button class="back" aria-label="Back" data-go="${to}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>`;
+const bar=(to,t,s)=>`<div class="bar">${back(to)}<h2>${t}${s?`<small>${s}</small>`:''}</h2></div>`;
+const raw=[['PVC coated fabric','Order at 800 m','520 m',R],['Zip 18 inch','Order at 1,000 pcs','640 pcs',R],['DTY Rib fabric','Low at 600 m','450 m',Y],['Thread cones','Low at 60','48',Y],['Polyester MC fabric','Low at 1,500 m','3,200 m',G],['PP pouch','Low at 1,000 pcs','2,400 pcs',G],['Taffeta 190','Low at 800 m','1,900 m',G]];
+const fin=[['MGF-101 Funky','Gents rainsuit single','420 pcs',G],['MGF-102 Jolly','Gents rainsuit double','96 pcs',Y],['MGF-114 Boss','Gents rainsuit double','18 pcs',R],['MGF-106 Lily','Ladies long coat','310 pcs',G],['MGF-119 Gadar','Gents rainsuit R/S','1,140 pcs',G],['MGF-116 Sunny','Gents rainsuit single','150 pcs',Y],['MGF-118 Feraari','Gents rainsuit double','260 pcs',G]];
+const ppl=[['Ravi Kumar','RK',140,140,'Bahadurgarh market · 5 min ago','3 of 5'],['Amit Singh','AS',176,32,'Sonipat, Old bus stand · 12 min ago','2 of 4'],['Sunil Yadav','SY',282,104,'Rohini Sector 7 · 2 min ago','4 of 4'],['Deepak Sharma','DS',250,214,'Najafgarh main road · 20 min ago','1 of 4'],['Manoj Verma','MV',60,240,'Jhajjar chowk · 8 min ago','1 of 3']];
+const shops=[['Gupta Cloth House','Show new Boss rainsuit'],['Jain Rainwear, Main Bazar','Collect payment ₹18,400'],['Shiv Shakti Traders','Take order for monsoon'],['Bansal Garments','Deliver sample MGF-106'],['New Delhi Rain Store','First visit, give catalogue']];
+const parties=[['Sharma Traders','Rohtak, Haryana','06ABCDE1234F1Z5',1],['Jain Rainwear','Jaipur, Rajasthan','08PQRSX5678K1Z2',0]];
+const ico={stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',sales:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',bill:'<path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4"/><path d="M9 11h7M9 15h7M9 19h4"/>'};
+const svg=(k,c)=>`<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
+const V={
+login:()=>`<div class="body" style="padding:64px 28px 24px;background:#fff;gap:0"><img src="${LOGO}" alt="Mangla Industries" style="width:300px;max-width:100%;align-self:center">
+<h2 style="margin:44px 0 6px;font-size:30px">Staff login</h2><p style="margin:0 0 26px;font-size:17px;color:#4a5673">Use the email and password Mishra ji gave you.</p>
+<label for="em">Email</label><input id="em" type="email" value="ravi@mangla.in" style="margin:8px 0 20px"><label for="pw">Password</label><input id="pw" type="password" value="mangla123" style="margin:8px 0 30px">
+<button class="big" data-go="home">Log in</button><p style="font-size:15px;color:#4a5673;text-align:center">Forgot password? Ask the owner to reset it.</p></div>`,
+home:()=>`<div style="background:#fff;padding:40px 24px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e1e7f2"><img src="${LOGO}" alt="Mangla Industries" style="width:170px"><button data-go="login" style="border:0;background:none;color:#13244a;font-size:15px;font-weight:600;padding:10px 4px">Log out</button></div>
+<div class="body" style="gap:16px;padding:22px 20px"><div><h2 style="margin:0;font-size:28px">Hello, Mishra ji</h2><div class="sub" style="font-size:16px">Owner · Monday, 14 Dec</div></div>
+<button class="tile" style="background:#13244a" data-go="stock">${svg('stock','#fff')}<div><b>Stock</b><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:${R};width:12px;height:12px"></i>2 items to order now</span></div></button>
+<button class="tile" style="background:#27a3dc" data-go="sales">${svg('sales','#fff')}<div><b>Sales team</b><span>5 on duty · 9 visits left today</span></div></button>
+<button class="tile" style="background:#FFC20E;color:#13244a" data-go="bill">${svg('bill','#13244a')}<div><b>Bills</b><span>Invoice, quotation, challan</span></div></button>
+<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Today</b><div class="kv"><span>Bills made</span><b>4 · ₹1,82,450</b></div><div class="kv"><span>Shop visits done</span><b>11 of 20</b></div></div></div>
+<p class="note">Production staff see only Stock. Salespeople see only their visits.</p>`,
+stock:()=>`${bar('home','Stock')}<div class="body"><div class="seg"><button class="${S.tab=='raw'?'on':''}" data-set="tab:raw">Raw material</button><button class="${S.tab=='fin'?'on':''}" data-set="tab:fin">Ready goods</button></div>
+<div style="display:flex;gap:14px;font-size:13px;color:#4a5673;flex-wrap:wrap;padding:0 2px">${[[G,'Enough'],[Y,'Running low'],[R,'Order now']].map(([c,l])=>`<span style="display:flex;align-items:center;gap:6px"><i class="dot" style="background:${c};width:12px;height:12px"></i>${l}</span>`).join('')}</div>
+${(S.tab=='raw'?raw:fin).map(r=>`<button class="card row" data-go="item" style="padding:11px 16px;text-align:left;color:#13244a"><i class="dot" style="background:${r[3]};width:18px;height:18px"></i><span class="grow"><span class="t">${r[0]}</span><span class="sub">${r[1]}</span></span><b style="font-size:18px;white-space:nowrap">${r[2]}</b></button>`).join('')}
+<button class="big sky" data-go="item" style="margin-top:4px">+ Stock in / out</button></div>`,
+item:()=>`${bar('stock','PVC coated fabric')}<div class="body"><div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row"><i class="dot" style="background:${R};width:18px;height:18px"></i><b style="font-size:18px;color:#c4271d">Order now</b></div>
+<b style="font-size:40px;line-height:1">${S.saved?(S.mode=='in'?'1,020 m':'20 m'):'520 m'}</b><div class="kv"><span>Running low at</span><b>1,200 m</b></div><div class="kv"><span>Order now at</span><b>800 m</b></div></div>
+<div class="seg"><button data-set="mode:in" style="${S.mode=='in'?'background:#22a55b;color:#fff;':'color:#1b7f45;'}border-color:#22a55b">Stock in</button><button data-set="mode:out" style="${S.mode=='out'?'background:#c4271d;color:#fff;':'color:#c4271d;'}border-color:#c4271d">Stock out</button></div>
+<label for="q">Quantity (metres)</label><input id="q" inputmode="numeric" value="500"><label for="n">Note</label><input id="n" value="From Shree Polymers, bill 2231" style="font-size:17px">
+<button class="big" data-set="saved:1">${S.saved?'Saved':'Save entry'}</button>
+<b style="font-size:16px">Recent entries</b>${[['12 Dec · Out · Cutting','−300 m','#c4271d'],['10 Dec · Out · Cutting','−420 m','#c4271d'],['2 Dec · In · Shree Polymers','+1,000 m','#1b7f45']].map(e=>`<div class="kv"><span>${e[0]}</span><b style="color:${e[2]}">${e[1]}</b></div>`).join('')}</div>`,
+sales:()=>{const p=ppl[S.pick];return `<div class="bar">${back('home')}<h2>Sales team</h2><span style="font-size:14px;background:#27a3dc;border-radius:12px;padding:4px 10px">5 on duty</span></div>
+<div class="map"><svg width="390" height="320" viewBox="0 0 390 320" style="position:absolute;inset:0"><path d="M250 60 L380 40 L390 230 L280 260 Z" fill="#dbe4f1"/><g stroke="#fff" fill="none"><path d="M190 0 L170 175 L80 320" stroke-width="9"/><path d="M0 160 L170 175 L390 150" stroke-width="11"/><path d="M170 175 L280 250 L390 280" stroke-width="7"/><path d="M190 40 L300 110" stroke-width="6"/></g>
+<g font-size="12" fill="#6b7590" font-family="Poppins"><text x="196" y="30">Sonipat</text><text x="330" y="80">Delhi</text><text x="110" y="200">Bahadurgarh</text><text x="110" y="276">Jhajjar</text><text x="292" y="278">Najafgarh</text><text x="300" y="135">Rohini</text></g></svg>
+${ppl.map((q,i)=>`<button class="pin" aria-label="${q[0]}" data-set="pick:${i}" style="left:${q[2]}px;top:${q[3]}px;background:${i==S.pick?'#13244a':'#27a3dc'}">${q[1]}</button>`).join('')}</div>
+<div class="card" style="margin:-26px 16px 0;position:relative;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(19,36,74,.12)"><b style="font-size:20px">${p[0]}</b><span class="sub" style="font-size:15px">${p[4]}</span><span class="sub" style="font-size:15px">Visits today: <b style="color:#13244a">${p[5]}</b></span><button class="big sky" style="height:52px;font-size:17px;margin-top:6px" data-go="tasks">See visits</button></div>
+<div class="body" style="gap:8px">${ppl.map((q,i)=>`<button class="card row" data-set="pick:${i}" style="padding:8px 14px;min-height:44px;text-align:left;color:#13244a"><i class="dot" style="width:12px;height:12px;background:${i==S.pick?'#13244a':'#27a3dc'}"></i><span class="grow t" style="font-size:16px">${q[0]}</span><span class="sub">${q[5]}</span></button>`).join('')}</div>`},
+tasks:()=>`${bar('sales','My visits','Ravi Kumar · Monday, 14 Dec')}<div class="body" style="gap:12px"><div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row" style="gap:10px"><i class="dot" style="width:14px;height:14px;background:${S.duty?G:'#9aa4ba'}"></i><b style="font-size:18px">${S.duty?'On duty · location on':'Off duty · location off'}</b></div>
+<span class="sub" style="font-size:15px">Your location is shared with the office only while you are on duty (10 am – 7 pm).</span><button class="big" style="height:56px;font-size:18px;background:${S.duty?'#c4271d':G}" data-set="duty:${S.duty?0:1}">${S.duty?'End duty':'Start duty'}</button></div>
+<b style="font-size:17px">Shops to visit (${S.done.filter(Boolean).length} of 5 done)</b>
+${shops.map((s,i)=>`<div class="card row" style="padding:12px 14px"><span class="grow"><span class="t">${s[0]}</span><span class="sub">${s[1]}</span></span><button data-flip="${i}" style="min-width:92px;height:48px;border-radius:12px;font-size:16px;font-weight:600;${S.done[i]?'border:2px solid #22a55b;background:#e6f5ec;color:#1b7f45':'border:2px solid #13244a;background:#fff;color:#13244a'}">${S.done[i]?'Done':'Mark done'}</button></div>`).join('')}</div>`,
+bill:()=>{const p=parties[S.party],ch=S.type==3,f=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2});
+const sums=[['Amount',43236]].concat(ch?[]:p[3]?[['CGST 2.5%',1080.9],['SGST 2.5%',1080.9]]:[['IGST 5%',2161.8]]);
+return `${bar('home','New bill')}<div class="body" style="padding:12px 16px"><div class="chips">${['Tax invoice','Proforma','Quotation','Challan','Credit note'].map((n,i)=>`<button class="${i==S.type?'on':''}" data-set="type:${i}">${n}</button>`).join('')}</div>
+<button class="card" data-set="party:${1-S.party}" style="display:flex;flex-direction:column;gap:2px;text-align:left;color:#13244a;padding:12px 14px"><span style="font-size:13px;color:#4a5673">Bill to (tap to change)</span><b style="font-size:17px">${p[0]}</b><span class="sub">${p[1]} · GSTIN ${p[2]}</span><span style="margin-top:4px;font-size:13px;font-weight:600;background:#e3f3fb;color:#11698f;border-radius:10px;padding:3px 10px">${ch?'Challan: no tax added':p[3]?'Inside Haryana: CGST + SGST':'Outside Haryana: IGST'}</span></button>
+<div class="card" style="padding:4px 14px">${[['MGF-101 Funky','36 pcs × ₹517 · HSN 6201',18612],['MGF-114 Boss','36 pcs × ₹684 · HSN 6201',24624]].map(i=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #eef2f8"><span class="grow"><span class="t" style="font-size:16px">${i[0]}</span><span class="sub">${i[1]}</span></span><b>${f(i[2])}</b></div>`).join('')}<button style="width:100%;height:48px;border:0;background:none;color:#1a7fb0;font-size:16px;font-weight:600;text-align:left">+ Add product (MGF code)</button></div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px;padding:12px 14px">${sums.map(s=>`<div class="kv"><span>${s[0]}</span><b>${f(s[1])}</b></div>`).join('')}<div class="kv" style="font-size:20px;padding-top:6px;border-top:1px solid #eef2f8"><b>${ch?'Total':'Total (rounded)'}</b><b>${ch?'₹43,236.00':'₹45,398.00'}</b></div><span style="font-size:13px;color:#4a5673">${ch?'Rupees Forty Three Thousand Two Hundred Thirty Six Only':'Rupees Forty Five Thousand Three Hundred Ninety Eight Only'}</span></div>
+<button class="big" data-go="pdf">Make PDF</button></div>`},
+pdf:()=>`${bar('bill','Tax invoice ready','MI/INV/26-27/014')}<div class="body" style="background:#dfe5ef"><div class="paper"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><img src="${LOGO}" alt="Mangla Industries" style="width:130px"><div style="text-align:right"><b style="font-size:13px">TAX INVOICE</b><div>No. MI/INV/26-27/014</div><div>Date 14-12-2026</div></div></div>
+<div style="color:#4a5673">1733, MIE, Part-B, Bahadurgarh 124507, Haryana · GSTIN [to be added]</div><div style="border-top:1px solid #d5dcea;padding-top:6px"><b>Bill to: Sharma Traders</b><div style="color:#4a5673">Rohtak, Haryana (06) · GSTIN 06ABCDE1234F1Z5</div></div>
+<div class="g5" style="background:#13244a;color:#fff;font-weight:600;padding:5px 6px;border-radius:3px"><span>Item</span><span>HSN</span><span>Qty</span><span>Rate</span><span>Amount</span></div>
+<div class="g5"><span>MGF-101 Funky</span><span>6201</span><span>36</span><span>517.00</span><span>18,612.00</span><span>MGF-114 Boss</span><span>6201</span><span>36</span><span>684.00</span><span>24,624.00</span></div>
+<div style="border-top:1px solid #d5dcea;padding:6px 6px 0;display:flex;flex-direction:column;gap:2px;align-items:flex-end"><span>Amount 43,236.00</span><span>CGST 2.5% 1,080.90</span><span>SGST 2.5% 1,080.90</span><span>Round off 0.20</span><b style="font-size:13px">Total ₹45,398.00</b></div>
+<i>Rupees Forty Five Thousand Three Hundred Ninety Eight Only</i><div style="border-top:1px solid #d5dcea;padding-top:6px;display:flex;justify-content:space-between;color:#4a5673"><span>Bank: [to be added]</span><span style="text-align:right">For Mangla Industries<br>Authorised signatory</span></div></div>
+<button class="big" style="background:#1f9d55;margin-top:6px" data-set="sent:1">${S.sent?'Opening WhatsApp…':'Share on WhatsApp'}</button>
+<div class="seg"><button>Save PDF</button><button data-go="bill">Edit</button></div></div>`
+};
+const app=document.getElementById('app'),jump=document.getElementById('jump');
+function draw(){app.innerHTML=V[S.scr]();jump.innerHTML=Object.keys(names).map(k=>`<button class="${k==S.scr?'on':''}" data-go="${k}">${names[k]}</button>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-set],[data-flip]');if(!b)return;
+ if(b.dataset.go){S.scr=b.dataset.go;S.saved=false;S.sent=false;draw();if(innerWidth>480)return;scrollTo(0,0);return}
+ if(b.dataset.flip){const i=+b.dataset.flip;S.done[i]=S.done[i]?0:1}
+ if(b.dataset.set){const[k,v]=b.dataset.set.split(':');S[k]=isNaN(v)?v:+v;if(k=='mode')S.saved=false}
+ draw();});
+draw();
+}
+</script></body></html>
